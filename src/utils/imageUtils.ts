@@ -203,6 +203,7 @@ export function wrapCanvasText(
   return lines;
 }
 
+
 /**
  * Clamp a meme caption's vertical anchor percentage cleanly within [0, 100].
  */
