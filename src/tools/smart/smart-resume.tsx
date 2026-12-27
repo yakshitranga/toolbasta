@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -830,12 +830,12 @@ export default function SmartResume() {
       </StepSection>
 
       <StepSection step={3} title="Live A4 preview & download">
-        <div className="flex flex-wrap items-center gap-2.5 mb-4">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 mb-4">
           <button
             type="button"
             onClick={handleDownloadPdf}
             disabled={downloading || !data.header.name.trim() || !hasVisibleContent}
-            className="sketch-btn sketch-btn-primary"
+            className="sketch-btn sketch-btn-primary w-full sm:w-auto"
           >
             <Download className="w-5 h-5" aria-hidden="true" />
             {downloading ? 'Creating PDF...' : 'Download Resume PDF'}
@@ -845,7 +845,7 @@ export default function SmartResume() {
             type="button"
             onClick={handlePrintPdf}
             disabled={!data.header.name.trim() || !hasVisibleContent}
-            className="sketch-btn"
+            className="sketch-btn w-full sm:w-auto"
           >
             <Printer className="w-5 h-5" aria-hidden="true" />
             Print / Save PDF
@@ -863,13 +863,13 @@ export default function SmartResume() {
           </div>
         )}
 
-        {/* Exact classic monochrome A4 paper preview */}
-        <div className="overflow-x-auto pb-2">
+        {/* Exact classic monochrome A4 paper preview — scales cleanly to fit phones */}
+        <ScaledA4Preview>
           <article
             aria-label="Resume live preview"
             data-testid="resume-preview-sheet"
-            className={`tb-resume-sheet scroll-mt-24 mx-auto bg-white text-black border border-neutral-300 shadow-[0_6px_24px_rgba(0,0,0,0.12)] w-full max-w-[794px] ${
-              data.density === 'compact' ? 'px-7 sm:px-9 py-7 sm:py-8 text-[12.2px] leading-[1.28]' : 'px-8 sm:px-11 py-8 sm:py-9 text-[12.8px] leading-[1.34]'
+            className={`tb-resume-sheet scroll-mt-24 bg-white text-black border border-neutral-300 shadow-[0_6px_24px_rgba(0,0,0,0.12)] w-[794px] ${
+              data.density === 'compact' ? 'px-9 py-8 text-[12.2px] leading-[1.28]' : 'px-11 py-9 text-[12.8px] leading-[1.34]'
             }`}
           >
             <header className={`text-center ${data.density === 'compact' ? 'mb-3' : 'mb-4'}`}>
@@ -927,7 +927,7 @@ export default function SmartResume() {
               </div>
             )}
           </article>
-        </div>
+        </ScaledA4Preview>
 
         <iframe
           ref={printFrameRef}
@@ -937,6 +937,63 @@ export default function SmartResume() {
         />
       </StepSection>
     </ToolLayout>
+  );
+}
+
+function ScaledA4Preview({ children }: { children: React.ReactNode }) {
+  const outerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const [scaledH, setScaledH] = useState<number | null>(null);
+  const A4_W = 794;
+
+  useEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+    const measure = () => {
+      const availW = outer.clientWidth;
+      if (availW <= 0) return;
+      const nextScale = Math.min(1, availW / A4_W);
+      setScale(nextScale);
+      const rawH = inner.offsetHeight;
+      if (rawH > 0) setScaledH(Math.ceil(rawH * nextScale));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(outer);
+    ro.observe(inner);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div className="space-y-1.5">
+      {scale < 0.98 && (
+        <p className="m-0 text-xs text-[var(--tb-ink-muted)]">
+          Fit to phone screen ({Math.round(scale * 100)}%) — downloads as crisp full-size A4 PDF.
+        </p>
+      )}
+      <div ref={outerRef} className="w-full overflow-hidden pb-2">
+        <div
+          className="relative mx-auto"
+          style={{
+            width: Math.round(A4_W * scale),
+            height: scaledH ?? undefined,
+          }}
+        >
+          <div
+            ref={innerRef}
+            style={{
+              width: A4_W,
+              transform: `scale(${scale})`,
+              transformOrigin: 'top left',
+            }}
+          >
+            {children}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
