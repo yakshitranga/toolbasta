@@ -179,7 +179,7 @@ export default function App() {
         onGoHome={goHome}
       />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] py-4 sm:py-7 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+      <main className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] py-4 sm:py-7">
         {activeToolEntry && LazyTool ? (
           <div key={activeToolEntry.id} className="space-y-4 sm:space-y-5 animate-tb-enter">
             <button
@@ -405,6 +405,10 @@ export default function App() {
           </div>
         )}
       </main>
+
+      <footer className="mt-4 border-t-2 border-[var(--tb-border)]/20 px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-center text-sm font-medium text-[var(--tb-ink-muted)]">
+        Made by <span className="font-bold text-[var(--tb-ink)]">Yakshit Ranga</span>
+      </footer>
 
       <OfflineBanner />
     </div>
