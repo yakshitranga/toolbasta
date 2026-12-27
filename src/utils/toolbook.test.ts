@@ -411,6 +411,7 @@ test('PPTX field resolution, master placeholder suppression, and SVG sanitizer p
   assert.ok(fixedSvg.includes('height="80"'));
 });
 
+
 test('mapOfficeFont is idempotent and never emits unbalanced quotes for Canvas2D', () => {
   const inputs = [
     undefined,
