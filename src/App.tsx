@@ -407,7 +407,7 @@ export default function App() {
       </main>
 
       <footer className="mt-4 border-t-2 border-[var(--tb-border)]/20 px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-center text-sm font-medium text-[var(--tb-ink-muted)]">
-        Made by <span className="font-bold text-[var(--tb-ink)]">Yakshit Ranga</span>
+        Made by <span className="font-bold text-[var(--tb-ink)]">Yakshit Ranga ❤️</span>
       </footer>
 
       <OfflineBanner />
