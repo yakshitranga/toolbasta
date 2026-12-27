@@ -25,32 +25,32 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b-2 border-[var(--tb-border)] bg-[var(--tb-paper)]/95 backdrop-blur-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 border-b-2 border-[var(--tb-border)] bg-[var(--tb-paper)]/95 backdrop-blur-sm pt-[env(safe-area-inset-top)]">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
             onClick={onGoHome}
-            className="font-sketch text-3xl font-bold text-[var(--tb-ink)] whitespace-nowrap shrink-0 bg-transparent border-0 p-1 cursor-pointer focus-visible:outline-3 focus-visible:outline-[var(--tb-accent)] rounded-lg inline-flex items-center gap-2 group"
+            className="font-sketch text-[1.45rem] sm:text-3xl font-bold text-[var(--tb-ink)] whitespace-nowrap shrink-0 bg-transparent border-0 p-1 cursor-pointer focus-visible:outline-3 focus-visible:outline-[var(--tb-accent)] rounded-lg inline-flex items-center gap-1.5 sm:gap-2 group touch-manipulation"
           >
             <img
               src="/icon.svg"
               alt=""
               width={32}
               height={32}
-              className="w-8 h-8 rounded-lg transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-105"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-105"
             />
             <span>ToolBasta</span>
           </button>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {!isInstalled && isInstallable && (
               <button
                 type="button"
                 onClick={install}
-                className="sketch-btn whitespace-nowrap shrink-0 px-3"
+                className="sketch-btn tb-header-btn whitespace-nowrap shrink-0"
                 aria-label="Install ToolBasta app"
               >
-                <Download className="w-5 h-5" aria-hidden="true" />
+                <Download className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                 <span className="hidden sm:inline">Install</span>
               </button>
             )}
@@ -59,10 +59,10 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(true)}
-                className="sketch-btn whitespace-nowrap shrink-0 px-3"
+                className="sketch-btn tb-header-btn whitespace-nowrap shrink-0"
                 aria-label="How to install on iPhone or iPad"
               >
-                <Download className="w-5 h-5" aria-hidden="true" />
+                <Download className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                 <span className="hidden sm:inline">Install</span>
               </button>
             )}
@@ -70,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onCycleFontScale}
-              className="sketch-btn whitespace-nowrap shrink-0 px-3"
+              className="sketch-btn tb-header-btn whitespace-nowrap shrink-0 text-sm sm:text-base"
               aria-label={`Change text size. Current level ${fontScale} of 3`}
               title="Bigger text"
             >
@@ -80,14 +80,14 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="sketch-btn whitespace-nowrap shrink-0 px-3"
+              className="sketch-btn tb-header-btn whitespace-nowrap shrink-0"
               aria-label={theme === 'light' ? 'Switch to dark chalkboard mode' : 'Switch to light paper mode'}
               title={theme === 'light' ? 'Chalkboard mode' : 'Paper mode'}
             >
               {theme === 'light' ? (
-                <Moon className="w-5 h-5" aria-hidden="true" />
+                <Moon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               ) : (
-                <Sun className="w-5 h-5" aria-hidden="true" />
+                <Sun className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               )}
             </button>
           </div>
