@@ -14,15 +14,15 @@ export const StepSection: React.FC<{
   title: string;
   children: React.ReactNode;
 }> = ({ step, title, children }) => (
-  <section className="sketch-card p-5 sm:p-6 relative" aria-label={`Step ${step}: ${title}`}>
-    <div className="flex items-center gap-3 mb-4">
+  <section className="sketch-card p-4 sm:p-6 relative" aria-label={`Step ${step}: ${title}`}>
+    <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
       <span
-        className="w-9 h-9 rounded-full border-2 border-[var(--tb-border)] bg-[var(--tb-highlight)] text-[#22262b] font-sketch text-xl flex items-center justify-center shrink-0"
+        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-[var(--tb-border)] bg-[var(--tb-highlight)] text-[#22262b] font-sketch text-lg sm:text-xl flex items-center justify-center shrink-0"
         aria-hidden="true"
       >
         {step}
       </span>
-      <h2 className="text-2xl font-bold m-0 leading-tight">{title}</h2>
+      <h2 className="text-xl sm:text-2xl font-bold m-0 leading-tight">{title}</h2>
     </div>
     {children}
   </section>
@@ -39,9 +39,9 @@ export const NoticeBox: React.FC<{
         ? 'border-[var(--tb-accent)] bg-[var(--tb-paper-soft)] text-[var(--tb-ink)]'
         : 'border-[var(--tb-border)] bg-[var(--tb-warn-bg)] text-[var(--tb-warn-ink)]';
   return (
-    <div role={tone === 'error' ? 'alert' : 'note'} className={`flex items-start gap-3 p-4 rounded-xl border-2 ${styles}`}>
+    <div role={tone === 'error' ? 'alert' : 'note'} className={`flex items-start gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-xl border-2 ${styles}`}>
       <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-      <div className="text-base leading-snug">{children}</div>
+      <div className="text-sm sm:text-base leading-snug">{children}</div>
     </div>
   );
 };
@@ -156,7 +156,7 @@ export const DropZone: React.FC<{
     <div className="space-y-3">
       <div
         data-drag={dragging ? 'true' : 'false'}
-        className="sketch-dropzone p-6 text-center space-y-3"
+        className="sketch-dropzone p-4 sm:p-6 text-center space-y-2.5 sm:space-y-3"
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -168,9 +168,9 @@ export const DropZone: React.FC<{
           void handleFiles(e.dataTransfer.files);
         }}
       >
-        <Upload className="w-9 h-9 mx-auto text-[var(--tb-accent)]" aria-hidden="true" />
-        <p className="font-bold text-lg m-0">{label}</p>
-        {hint && <p className="text-[var(--tb-ink-muted)] text-base m-0">{hint}</p>}
+        <Upload className="w-7 h-7 sm:w-9 sm:h-9 mx-auto text-[var(--tb-accent)]" aria-hidden="true" />
+        <p className="font-bold text-base sm:text-lg m-0">{label}</p>
+        {hint && <p className="text-[var(--tb-ink-muted)] text-sm sm:text-base m-0">{hint}</p>}
         <input
           ref={inputRef}
           type="file"
@@ -227,20 +227,20 @@ export const FileSummaryList: React.FC<{
         {files.map((file, i) => (
           <li
             key={`${file.name}-${file.size}-${i}`}
-            className="flex items-center justify-between gap-3 p-3 rounded-xl border border-[var(--tb-border)] bg-[var(--tb-paper-soft)]"
+            className="flex items-center justify-between gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl border border-[var(--tb-border)] bg-[var(--tb-paper-soft)]"
           >
             <div className="min-w-0">
-              <p className="font-bold truncate m-0">{file.name}</p>
-              <p className="text-sm text-[var(--tb-ink-muted)] tabular-nums m-0">{formatBytes(file.size)}</p>
+              <p className="font-bold text-sm sm:text-base truncate m-0">{file.name}</p>
+              <p className="text-xs sm:text-sm text-[var(--tb-ink-muted)] tabular-nums m-0">{formatBytes(file.size)}</p>
             </div>
             {onRemove && (
               <button
                 type="button"
                 onClick={() => onRemove(i)}
-                className="sketch-btn px-3"
+                className="sketch-btn min-h-[40px] min-w-[40px] sm:min-h-[48px] sm:min-w-[48px] px-2.5 shrink-0"
                 aria-label={`Remove ${file.name}`}
               >
-                <X className="w-5 h-5" aria-hidden="true" />
+                <X className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               </button>
             )}
           </li>
@@ -256,10 +256,10 @@ export const ToolLayout: React.FC<{
   qualityWarning?: string;
   children: React.ReactNode;
 }> = ({ title, summary, qualityWarning, children }) => (
-  <div className="space-y-5">
-    <div className="space-y-1.5">
-      <h1 className="text-4xl sm:text-5xl font-bold m-0 leading-tight">{title}</h1>
-      {summary && <p className="m-0 text-base text-[var(--tb-ink-muted)]">{summary}</p>}
+  <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-1 sm:space-y-1.5">
+      <h1 className="text-3xl sm:text-5xl font-bold m-0 leading-tight">{title}</h1>
+      {summary && <p className="m-0 text-sm sm:text-base text-[var(--tb-ink-muted)]">{summary}</p>}
       <PrivacyLine />
       {qualityWarning && (
         <div className="pt-1">
@@ -267,6 +267,6 @@ export const ToolLayout: React.FC<{
         </div>
       )}
     </div>
-    <div className="space-y-5">{children}</div>
+    <div className="space-y-4 sm:space-y-5">{children}</div>
   </div>
 );
