@@ -3236,7 +3236,7 @@ export async function renderPptxToCanvases(
       }
     }
 
-    // 4. Render actual slide content
+    // 4. Render actual slide content 
     if (slideSpTree) {
       await renderNodeList(
         ctx,
