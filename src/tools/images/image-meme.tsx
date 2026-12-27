@@ -303,6 +303,7 @@ export default function ImageMeme() {
             <p className="m-0 text-sm text-[var(--tb-ink-muted)]">
               Tip: drag either caption up or down directly on the preview, or use the controls above.
             </p>
+            
             <canvas
               ref={canvasRef}
               onPointerDown={handlePointerDown}
