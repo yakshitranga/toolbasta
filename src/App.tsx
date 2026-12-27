@@ -179,9 +179,9 @@ export default function App() {
         onGoHome={goHome}
       />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+      <main className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] py-4 sm:py-7 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
         {activeToolEntry && LazyTool ? (
-          <div key={activeToolEntry.id} className="space-y-5 animate-tb-enter">
+          <div key={activeToolEntry.id} className="space-y-4 sm:space-y-5 animate-tb-enter">
             <button
               type="button"
               onClick={() => (activeCategory ? openCategory(activeCategory) : goHome())}
@@ -201,15 +201,15 @@ export default function App() {
             </Suspense>
           </div>
         ) : (
-          <div className="space-y-7">
+          <div className="space-y-6 sm:space-y-7">
             {/* Simple top search + privacy promise */}
-            <section className="max-w-xl mx-auto space-y-3">
+            <section className="max-w-xl mx-auto space-y-2.5 sm:space-y-3">
               <div className="relative">
                 <label htmlFor="tb-search" className="sr-only">
                   Search tools
                 </label>
                 <Search
-                  className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-[var(--tb-ink-muted)] pointer-events-none"
+                  className="w-5 h-5 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-[var(--tb-ink-muted)] pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -219,22 +219,22 @@ export default function App() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search any tool..."
-                  className="sketch-input sketch-search-input py-3 text-lg"
+                  className="sketch-input sketch-search-input py-2.5 sm:py-3 text-base sm:text-lg"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg border-0 bg-transparent text-[var(--tb-ink)] cursor-pointer"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg border-0 bg-transparent text-[var(--tb-ink)] cursor-pointer touch-manipulation"
                   >
                     <X className="w-5 h-5" aria-hidden="true" />
                   </button>
                 )}
               </div>
-              <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-sm font-bold text-[var(--tb-success)] m-0">
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                  <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <p className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs sm:text-sm font-bold text-[var(--tb-success)] m-0">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
                   <span>Your files never leave your device</span>
                 </span>
                 <span aria-hidden="true">·</span>
@@ -252,19 +252,19 @@ export default function App() {
                     </button>
                   </div>
                 ) : (
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
                     {searchResults.map((tool, idx) => (
                       <button
                         key={tool.id}
                         type="button"
                         onClick={() => openTool(tool.id)}
                         style={{ '--tb-i': Math.min(idx, 10) } as React.CSSProperties}
-                        className="sketch-card sketch-card-interactive animate-tb-stagger text-left p-4 cursor-pointer flex items-center justify-between gap-3 min-h-[72px]"
+                        className="sketch-card sketch-card-interactive animate-tb-stagger text-left p-3 sm:p-4 cursor-pointer flex items-center justify-between gap-2.5 sm:gap-3 min-h-[64px] sm:min-h-[72px]"
                       >
                         <div className="min-w-0">
-                          <span className="block font-sketch text-2xl font-bold leading-tight">{tool.title}</span>
+                          <span className="block font-sketch text-xl sm:text-2xl font-bold leading-tight">{tool.title}</span>
                           {tool.summary && (
-                            <span className="block text-sm text-[var(--tb-ink-muted)] leading-snug mt-0.5 line-clamp-1">
+                            <span className="block text-xs sm:text-sm text-[var(--tb-ink-muted)] leading-snug mt-0.5 line-clamp-1">
                               {tool.summary}
                             </span>
                           )}
@@ -276,33 +276,33 @@ export default function App() {
                 )}
               </section>
             ) : activeCategory && categoryObj ? (
-              <section key={categoryObj.id} aria-label={categoryObj.label} className="space-y-5 animate-tb-enter">
-                <div className="flex flex-wrap items-center gap-3">
+              <section key={categoryObj.id} aria-label={categoryObj.label} className="space-y-4 sm:space-y-5 animate-tb-enter">
+                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                   <button type="button" onClick={goHome} className="sketch-btn">
                     <ArrowLeft className="w-5 h-5" aria-hidden="true" />
                     Home
                   </button>
                   <div className="min-w-0">
-                    <h1 className="text-4xl font-bold m-0 leading-tight">{categoryObj.label}</h1>
+                    <h1 className="text-3xl sm:text-4xl font-bold m-0 leading-tight">{categoryObj.label}</h1>
                     {categoryObj.description && (
-                      <p className="m-0 text-sm text-[var(--tb-ink-muted)]">{categoryObj.description}</p>
+                      <p className="m-0 text-xs sm:text-sm text-[var(--tb-ink-muted)]">{categoryObj.description}</p>
                     )}
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
                   {categoryTools.map((tool, idx) => (
                     <button
                       key={tool.id}
                       type="button"
                       onClick={() => openTool(tool.id)}
                       style={{ '--tb-i': Math.min(idx, 10) } as React.CSSProperties}
-                      className="sketch-card sketch-card-interactive animate-tb-stagger text-left p-4 cursor-pointer flex items-center justify-between gap-3 min-h-[82px]"
+                      className="sketch-card sketch-card-interactive animate-tb-stagger text-left p-3 sm:p-4 cursor-pointer flex items-center justify-between gap-2.5 sm:gap-3 min-h-[68px] sm:min-h-[82px]"
                     >
                       <div className="min-w-0 space-y-0.5">
-                        <span className="block font-sketch text-2xl font-bold leading-tight">{tool.title}</span>
+                        <span className="block font-sketch text-xl sm:text-2xl font-bold leading-tight">{tool.title}</span>
                         {tool.summary && (
-                          <span className="block text-sm text-[var(--tb-ink-muted)] leading-snug">{tool.summary}</span>
+                          <span className="block text-xs sm:text-sm text-[var(--tb-ink-muted)] leading-snug">{tool.summary}</span>
                         )}
                       </div>
                       <ArrowRight className="w-5 h-5 shrink-0 text-[var(--tb-accent)]" aria-hidden="true" />
@@ -311,13 +311,13 @@ export default function App() {
                 </div>
               </section>
             ) : (
-              <div key="home" className="space-y-9 animate-tb-enter">
+              <div key="home" className="space-y-6 sm:space-y-9 animate-tb-enter">
                 {/* 1. Balanced 4x2 (desktop) / 2x4 (mobile) direct access to top tools */}
-                <section aria-labelledby="tb-essentials-heading" className="space-y-3.5">
-                  <h2 id="tb-essentials-heading" className="text-3xl font-bold m-0 leading-tight">
+                <section aria-labelledby="tb-essentials-heading" className="space-y-2.5 sm:space-y-3.5">
+                  <h2 id="tb-essentials-heading" className="text-2xl sm:text-3xl font-bold m-0 leading-tight">
                     Most used
                   </h2>
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
                     {essentialTools.map((tool, idx) => {
                       const cat = TOOL_CATEGORIES.find((c) => c.id === tool.category);
                       const Icon = ICON_MAP[cat?.iconName ?? 'FileText'] ?? FileText;
@@ -328,23 +328,23 @@ export default function App() {
                           type="button"
                           onClick={() => openTool(tool.id)}
                           style={{ '--tb-i': Math.min(idx, 10) } as React.CSSProperties}
-                          className="sketch-card sketch-card-interactive animate-tb-stagger text-left p-4 cursor-pointer flex flex-col items-start gap-2.5 min-h-[108px]"
+                          className="sketch-card sketch-card-interactive animate-tb-stagger text-left p-3 sm:p-4 cursor-pointer flex flex-col items-start gap-2 sm:gap-2.5 min-h-[90px] sm:min-h-[108px]"
                         >
                           <div className="w-full flex items-center justify-between gap-2">
                             <span
-                              className={`tb-icon-badge w-10 h-10 rounded-xl border-2 border-[var(--tb-border)] flex items-center justify-center shrink-0 ${badgeBg}`}
+                              className={`tb-icon-badge w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[var(--tb-border)] flex items-center justify-center shrink-0 ${badgeBg}`}
                               aria-hidden="true"
                             >
-                              <Icon className="w-5 h-5 text-[#22262b]" aria-hidden={true} />
+                              <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#22262b]" aria-hidden={true} />
                             </span>
                             <ArrowRight className="w-4 h-4 shrink-0 text-[var(--tb-ink-muted)]" aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
-                            <span className="block font-sketch text-xl sm:text-[1.4rem] font-bold leading-tight">
+                            <span className="block font-sketch text-lg sm:text-[1.4rem] font-bold leading-tight">
                               {tool.title}
                             </span>
                             {cat && (
-                              <span className="block text-xs font-bold text-[var(--tb-ink-muted)] mt-0.5">
+                              <span className="block text-[0.7rem] sm:text-xs font-bold text-[var(--tb-ink-muted)] mt-0.5">
                                 {cat.shortLabel}
                               </span>
                             )}
@@ -356,11 +356,11 @@ export default function App() {
                 </section>
 
                 {/* 2. Symmetric 4x2 rich sketchbook category cards */}
-                <section aria-labelledby="tb-categories-heading" className="space-y-3.5">
-                  <h2 id="tb-categories-heading" className="text-3xl font-bold m-0 leading-tight">
+                <section aria-labelledby="tb-categories-heading" className="space-y-2.5 sm:space-y-3.5">
+                  <h2 id="tb-categories-heading" className="text-2xl sm:text-3xl font-bold m-0 leading-tight">
                     Browse all categories
                   </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
                     {TOOL_CATEGORIES.map((cat, idx) => {
                       const Icon = ICON_MAP[cat.iconName] ?? FileText;
                       const badgeBg = CATEGORY_BADGE_BG[cat.id] ?? 'bg-[var(--tb-paper-soft)]';
@@ -371,28 +371,28 @@ export default function App() {
                           type="button"
                           onClick={() => openCategory(cat.id)}
                           style={{ '--tb-i': Math.min(idx + 3, 14) } as React.CSSProperties}
-                          className="sketch-card sketch-card-interactive animate-tb-stagger text-left p-4 cursor-pointer flex flex-col justify-between gap-2.5 min-h-[112px]"
+                          className="sketch-card sketch-card-interactive animate-tb-stagger text-left p-3 sm:p-4 cursor-pointer flex flex-col justify-between gap-2 sm:gap-2.5 min-h-0 sm:min-h-[112px]"
                         >
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="flex items-center gap-3 min-w-0">
+                          <div className="flex items-start justify-between gap-2.5 sm:gap-3">
+                            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                               <span
-                                className={`tb-icon-badge w-11 h-11 rounded-xl border-2 border-[var(--tb-border)] flex items-center justify-center shrink-0 ${badgeBg}`}
+                                className={`tb-icon-badge w-10 h-10 sm:w-11 sm:h-11 rounded-xl border-2 border-[var(--tb-border)] flex items-center justify-center shrink-0 ${badgeBg}`}
                                 aria-hidden="true"
                               >
                                 <Icon className="w-5 h-5 text-[#22262b]" aria-hidden={true} />
                               </span>
                               <div className="min-w-0">
-                                <span className="block font-sketch text-2xl font-bold leading-tight truncate">
+                                <span className="block font-sketch text-xl sm:text-2xl font-bold leading-tight truncate">
                                   {cat.label}
                                 </span>
-                                <span className="block text-xs font-bold text-[var(--tb-ink-muted)] tabular-nums">
+                                <span className="block text-[0.7rem] sm:text-xs font-bold text-[var(--tb-ink-muted)] tabular-nums">
                                   {count} {count === 1 ? 'tool' : 'tools'}
                                 </span>
                               </div>
                             </div>
                             <ArrowRight className="w-5 h-5 shrink-0 text-[var(--tb-accent)] mt-1" aria-hidden="true" />
                           </div>
-                          <span className="block text-sm text-[var(--tb-ink-muted)] leading-snug">
+                          <span className="block text-xs sm:text-sm text-[var(--tb-ink-muted)] leading-snug">
                             {cat.description}
                           </span>
                         </button>
