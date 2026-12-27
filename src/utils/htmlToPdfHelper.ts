@@ -1163,6 +1163,7 @@ export async function renderElementPagesToPdf(
         );
       }
 
+      
       onProgress?.(Math.round(55 + ((i + 1) / totalPages) * 40));
     }
 
