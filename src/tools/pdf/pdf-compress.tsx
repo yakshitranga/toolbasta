@@ -118,18 +118,18 @@ export default function PdfCompress() {
                   : `Already compact! Saved at ${formatBytes(result.compressedSize)}`
               }
             />
-            <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="rounded-xl border-2 border-[var(--tb-border)] bg-[var(--tb-paper-soft)] p-3">
-                <div className="text-xs font-bold text-[var(--tb-ink-muted)]">Original</div>
-                <div className="font-bold tabular-nums">{formatBytes(result.originalSize)}</div>
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5 text-center">
+              <div className="rounded-xl border-2 border-[var(--tb-border)] bg-[var(--tb-paper-soft)] p-2 sm:p-3 min-w-0">
+                <div className="text-[0.7rem] sm:text-xs font-bold text-[var(--tb-ink-muted)]">Original</div>
+                <div className="text-sm sm:text-base font-bold tabular-nums">{formatBytes(result.originalSize)}</div>
               </div>
-              <div className="rounded-xl border-2 border-[var(--tb-border)] bg-[var(--tb-paper-soft)] p-3">
-                <div className="text-xs font-bold text-[var(--tb-ink-muted)]">Compressed</div>
-                <div className="font-bold tabular-nums text-[var(--tb-success)]">{formatBytes(result.compressedSize)}</div>
+              <div className="rounded-xl border-2 border-[var(--tb-border)] bg-[var(--tb-paper-soft)] p-2 sm:p-3 min-w-0">
+                <div className="text-[0.7rem] sm:text-xs font-bold text-[var(--tb-ink-muted)]">Compressed</div>
+                <div className="text-sm sm:text-base font-bold tabular-nums text-[var(--tb-success)]">{formatBytes(result.compressedSize)}</div>
               </div>
-              <div className="rounded-xl border-2 border-[var(--tb-border)] bg-[var(--tb-paper-soft)] p-3">
-                <div className="text-xs font-bold text-[var(--tb-ink-muted)]">Saved</div>
-                <div className="font-bold tabular-nums">{result.savedPct}%</div>
+              <div className="rounded-xl border-2 border-[var(--tb-border)] bg-[var(--tb-paper-soft)] p-2 sm:p-3 min-w-0">
+                <div className="text-[0.7rem] sm:text-xs font-bold text-[var(--tb-ink-muted)]">Saved</div>
+                <div className="text-sm sm:text-base font-bold tabular-nums">{result.savedPct}%</div>
               </div>
             </div>
             <p className="m-0 text-sm text-[var(--tb-ink-muted)]">{describeMethod(result)}</p>
